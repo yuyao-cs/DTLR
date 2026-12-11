@@ -1,0 +1,6 @@
+# Install PyTorch separately using the CUDA-specific command in README.md.
+accelerate==0.34.2
+peft==0.15.2
+transformers==4.51.1
+safetensors==0.8.0
+sentencepiece==0.2.0

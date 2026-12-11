@@ -1,0 +1,13 @@
+* text=auto
+.gitignore text eol=lf
+.gitattributes text eol=lf
+LICENSE text eol=lf
+data/SHA256SUMS text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+# Preserve the released JSONL byte content and its published checksums.
+*.jsonl -text

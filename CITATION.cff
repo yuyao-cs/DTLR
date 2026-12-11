@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper."
+type: software
+license: MIT
+title: "DTLR: Direct Training for Latent Reasoning"
+authors:
+  - family-names: Yao
+    given-names: Yu
+  - family-names: Duan
+    given-names: Xiangyu
+  - family-names: Wang
+    given-names: Kang
+repository-code: "https://github.com/yuyao-cs/DTLR"
+url: "https://github.com/yuyao-cs/DTLR"
+preferred-citation:
+  type: conference-paper
+  title: "Training Latent Reasoning with Differentiable Soft Tokens"
+  authors:
+    - family-names: Yao
+      given-names: Yu
+    - family-names: Duan
+      given-names: Xiangyu
+    - family-names: Wang
+      given-names: Kang
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027

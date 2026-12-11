@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# DTLR training outputs and local assets
+outputs/
+lora_kvcache_thinking/
+checkpoint-*/
+models/
+checkpoints/
+wandb/
+runs/
+*.log
+*.pt
+*.pth
+*.safetensors
+*.bin
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
