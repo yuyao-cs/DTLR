@@ -275,4 +275,3 @@ If a run exceeds memory capacity, reduce the physical batch size and increase
 gradient accumulation to preserve the effective batch size. Reducing
 `max_steps` changes the latent-reasoning protocol and should be reported as an
 experimental change.
-

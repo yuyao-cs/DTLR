@@ -78,4 +78,3 @@ DeepSeek-R1-Distill-Qwen-1.5B, average Pass@1 accuracy (%).
 
 No Latent Gradient detaches the latent KV cache and restores direct
 answer-decoding gradients. No Routing allows gradients through both pathways.
-
