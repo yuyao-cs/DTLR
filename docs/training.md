@@ -4,7 +4,8 @@
 
 The implementation preserves the following DTLR training behavior:
 
-- The code is training-only; it does not include an inference entry point.
+- The training implementation is provided here; the [inference launcher](inference.md)
+  uses the upstream Soft Thinking engine.
 - The only objective is cross-entropy on the answer tokens.
 - The complete latent trajectory remains in the autograd graph. There is no
   sliding-window detach or truncated backpropagation through the latent cache.
@@ -265,7 +266,7 @@ from the training JSONL file, evaluate every candidate `checkpoint-*` on the
 same validation set, and select the checkpoint with the best validation metric.
 The test benchmarks should not be used for checkpoint selection.
 
-This training-only release does not automatically create the split or run
+The training entry point does not automatically create the split or run
 checkpoint evaluation. The validation file and evaluation procedure must be
 prepared separately so that the split and selection metric can be reported
 explicitly.
