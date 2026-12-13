@@ -8,6 +8,16 @@
 - **Answer-only supervision:** final-answer cross-entropy trains the soft-token reasoning process without intermediate reasoning annotations.
 - **Gradient routing:** answer-loss gradients flow through the latent KV cache, while direct answer-decoding gradients to LoRA parameters are blocked.
 
+## Model checkpoints
+
+Merged weights and tokenizers are hosted on Hugging Face:
+
+| Backbone | Training data | Checkpoint |
+|---|---|---|
+| DeepSeek-R1-Distill-Qwen-1.5B | GSM8K with inverse-reasoning augmentation | [DTLR-Qwen-1.5B-GSM8K](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-1.5B-GSM8K) |
+| DeepSeek-R1-Distill-Qwen-7B | GSM8K with inverse-reasoning augmentation | [DTLR-Qwen-7B-GSM8K](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-7B-GSM8K) |
+| DeepSeek-R1-Distill-Qwen-7B | DeepScaleR | [DTLR-Qwen-7B-DeepScaleR](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-7B-DeepScaleR) |
+
 ## Results
 
 ### Main benchmarks
@@ -126,8 +136,30 @@ See [dataset sources and checksums](data/README.md).
 
 ## Inference and evaluation
 
-For inference and evaluation, use the [Soft Thinking codebase](https://github.com/UCSB-AI/Soft-Thinking)
-with the paper's supplementary settings. This repository provides training code and data.
+Use the modified SGLang engine from [Soft Thinking](https://github.com/UCSB-AI/Soft-Thinking).
+Create the separate inference environment using [these installation commands](docs/inference.md#install-the-inference-environment),
+then run the following from the DTLR repository root:
+
+```bash
+conda activate dtlr-infer
+hf download Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-1.5B-GSM8K \
+  --local-dir checkpoints/DTLR-Qwen-1.5B-GSM8K
+
+CUDA_VISIBLE_DEVICES=0 \
+SOFT_THINKING_DIR=/absolute/path/to/Soft-Thinking \
+MODEL_PATH="$PWD/checkpoints/DTLR-Qwen-1.5B-GSM8K" \
+DATASET=gsm8k \
+OUTPUT_DIR="$PWD/outputs/eval/gsm8k" \
+bash scripts/eval_softthinking.sh
+```
+
+The launcher enables soft-token decoding with Gumbel temperature 0.5,
+top-k 50, and distribution temperature 0.6. Change `DATASET` to `math500`,
+`gpqa_diamond`, `aime2024`, or `aime2025` for other supported reasoning tasks.
+For a small check, add `END_IDX=10 MAX_RUNNING_REQUESTS=1` before `bash`.
+Generations and `*_statistics.json` files are saved under
+`OUTPUT_DIR/results/DATASET/`.
+See [evaluation options, dataset support, and MBPP instructions](docs/inference.md).
 
 ## Citation
 
@@ -141,6 +173,25 @@ with the paper's supplementary settings. This repository provides training code 
 }
 ```
 
+## Acknowledgments
+
+We thank [Soft Thinking](https://github.com/UCSB-AI/Soft-Thinking) and
+[SGLang](https://github.com/sgl-project/sglang) for the soft-token inference
+infrastructure, and [PyTorch](https://github.com/pytorch/pytorch),
+[Transformers](https://github.com/huggingface/transformers), and
+[PEFT](https://github.com/huggingface/peft) for the training tools.
+We also thank the DeepSeek, Qwen, and Llama teams for the base models,
+and the creators of the [training datasets](data/README.md).
+
 ## License
 
-Code: [MIT](LICENSE). Datasets retain their original licenses; see [data/README.md](data/README.md).
+- **DTLR code:** released under the [MIT License](LICENSE), which permits use,
+  modification, and redistribution with the copyright and license notice retained.
+- **Model checkpoints:** retain the applicable base-model terms. The released
+  DeepSeek-R1-Distill-Qwen derivatives include DeepSeek's MIT license and the
+  original Qwen Apache 2.0 license in their model repositories.
+- **Third-party software:** retains its original licenses. Soft Thinking's
+  original code is MIT-licensed; its modified SGLang engine is Apache-2.0-licensed.
+- **Training data:** retains the terms of its upstream sources; see
+  [dataset provenance](data/README.md). The DTLR code license does not relicense
+  third-party models, software, or data.
