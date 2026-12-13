@@ -23,6 +23,8 @@ Only the problem and final answer are supplied to the training loader.
 The inverse-reasoning augmentation used for `train.jsonl` is described in the
 DTLR paper. Dataset contents retain the terms of their original sources;
 the repository's code license does not replace third-party data licenses.
+The original GSM8K copyright and MIT license are retained in
+[LICENSE-GSM8K](LICENSE-GSM8K).
 
 ## Checksums
 
