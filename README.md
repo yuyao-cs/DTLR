@@ -8,16 +8,6 @@
 - **Answer-only supervision:** final-answer cross-entropy trains the soft-token reasoning process without intermediate reasoning annotations.
 - **Gradient routing:** answer-loss gradients flow through the latent KV cache, while direct answer-decoding gradients to LoRA parameters are blocked.
 
-## Model checkpoints
-
-Merged weights and tokenizers are hosted on Hugging Face:
-
-| Backbone | Training data | Checkpoint |
-|---|---|---|
-| DeepSeek-R1-Distill-Qwen-1.5B | GSM8K with inverse-reasoning augmentation | [DTLR-Qwen-1.5B-GSM8K](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-1.5B-GSM8K) |
-| DeepSeek-R1-Distill-Qwen-7B | GSM8K with inverse-reasoning augmentation | [DTLR-Qwen-7B-GSM8K](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-7B-GSM8K) |
-| DeepSeek-R1-Distill-Qwen-7B | DeepScaleR | [DTLR-Qwen-7B-DeepScaleR](https://huggingface.co/Seaofstarstc/DTLR-DeepSeek-R1-Distill-Qwen-7B-DeepScaleR) |
-
 ## Results
 
 ### Main benchmarks
@@ -135,6 +125,8 @@ Each JSONL record contains `prompt` and `answer` fields:
 See [dataset sources and checksums](data/README.md).
 
 ## Inference and evaluation
+
+Our models are released on [Hugging Face](https://huggingface.co/Seaofstarstc).
 
 Use the modified SGLang engine from [Soft Thinking](https://github.com/UCSB-AI/Soft-Thinking).
 Create the separate inference environment using [these installation commands](docs/inference.md#install-the-inference-environment),
